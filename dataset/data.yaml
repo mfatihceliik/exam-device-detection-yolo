@@ -1,4 +1,4 @@
 train: images/train/
 val: images/val/
 nc: 3
-names: ["Cell phone", "tablet", "smartwatch"]
+names: ["Smartphone", "Smartwatch", "Tablet"]
