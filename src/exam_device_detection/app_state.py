@@ -1,9 +1,10 @@
-from config import Config
 from PIL import Image
 from datetime import datetime, timedelta
-from email_service import EmailService
 from threading import Thread
 import os
+
+from .config import Config
+from .email_service import EmailService
 
 class AppState:
     def __init__(self, email_service):
@@ -84,6 +85,8 @@ class AppState:
 
         path = os.path.join(Config.ROOT_FOLDER_PATH, folder_name)
         Config.set_current_exam_path(path)
+        Config.set_folder_name(folder_name)
+        Config.set_folder_path(path)
         os.makedirs(Config.CURRENT_EXAM_PATH, exist_ok=True)
 
         self.log(f"The exam has started: {folder_name} Duration: {exam_duration} minute")
@@ -141,9 +144,9 @@ class AppState:
         exams_path = os.path.abspath(Config.ROOT_FOLDER_PATH)
         if os.path.exists(exams_path):
             os.startfile(exams_path)  # Windows'ta klasörü açar
-            self.state.log(f"Exams folder opened: {exams_path}")
+            self.log(f"Exams folder opened: {exams_path}")
         else:
-            self.state.log("Exams folder not found.")
+            self.log("Exams folder not found.")
         
     def find_last_image_in_folder(self, folder_path):
         if not os.path.isdir(folder_path):

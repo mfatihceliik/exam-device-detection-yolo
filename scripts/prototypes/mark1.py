@@ -1,12 +1,15 @@
 import cv2
+from pathlib import Path
 from ultralytics import YOLO
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 cap = cv2.VideoCapture(0)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 cv2.namedWindow("Camera", cv2.WINDOW_NORMAL)  #  Make the window resizable
 cv2.resizeWindow("Camera", 800, 600)  # Set the window size as 800x600
-model = YOLO("best_model5+.pt")  # Load trained model
+model = YOLO(str(PROJECT_ROOT / "models" / "best_model7.pt"))  # Load trained model
 
 # We mention only wanted class id's.
 target_classes = [0, 1, 2]  # cell phone (0), tablet (1), watch (2)

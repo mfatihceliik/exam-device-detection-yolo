@@ -2,12 +2,13 @@ import os
 import cv2
 import time
 from ultralytics import YOLO
-from config import Config
-from email_service import EmailService  
 
 from datetime import datetime
-from app_state import AppState
 from threading import Thread
+
+from .config import Config
+from .email_service import EmailService
+from .app_state import AppState
 
 class CameraHandler:
     def __init__(self, state: AppState, email_service: EmailService):
@@ -122,10 +123,10 @@ class CameraHandler:
 
         success = cv2.imwrite(image_path, frame)
         if success:
-            self.state.log("✅ Image saved: {image_path}")
+            self.state.log(f"Image saved: {image_path}")
             return image_path
         else:
-            self.state.log("❌ Image could not be saved!")
+            self.state.log("Image could not be saved!")
             return None
 
     def release(self):

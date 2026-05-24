@@ -13,18 +13,20 @@ __pycache__/
 # Raw datasets and generated artifacts
 dataset/images/
 dataset/**/original_backup/
+data/yolo_dataset/images/
 runs/
 Models/
 trained_models/
 exams/
+outputs/
 *.mp4
 *.zip
 *.rar
 
 # Pretrained and experimental model weights
 *.pt
-!best_model7.pt
-!best_model_7.pt
+!models/best_model7.pt
+!models/best_model_7.pt
 
 # External model/data downloads
 shape_predictor_68_face_landmarks.dat

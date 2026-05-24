@@ -1,14 +1,13 @@
 from ultralytics import YOLO
-import os
+from pathlib import Path
 
 def main():
-    base_path = os.path.dirname(os.path.abspath(__file__))
-    dataset_path = os.path.join(base_path, 'dataset')
-    data_yaml_path = os.path.join(dataset_path, 'data.yaml')
+    project_root = Path(__file__).resolve().parents[1]
+    data_yaml_path = project_root / "data" / "yolo_dataset" / "data.yaml"
 
     model = YOLO("yolo11s.pt")  
     model.train(
-    data=data_yaml_path,  
+    data=str(data_yaml_path),
     imgsz=512,              
     batch=64,               
     device=0,               
@@ -32,5 +31,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
-# python train.py

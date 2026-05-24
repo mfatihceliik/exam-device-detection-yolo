@@ -1,14 +1,15 @@
 import tkinter as tk
 import subprocess
 import os
-from config import Config
 from tkinter import messagebox, ttk
 from tkcalendar import DateEntry
 from PIL import ImageTk 
 from datetime import datetime
-from app_state import AppState
 from PIL import Image
-from alert_window import show_alert_window
+
+from .config import Config
+from .app_state import AppState
+from .alert_window import show_alert_window
 
 
 class AppGUI:

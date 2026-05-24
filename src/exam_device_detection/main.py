@@ -1,10 +1,11 @@
 import tkinter as tk
-from app_gui import AppGUI
 import cv2
 from PIL import Image, ImageTk
-from camera_handler import CameraHandler
-from app_state import AppState
-from email_service import EmailService
+
+from .app_gui import AppGUI
+from .camera_handler import CameraHandler
+from .app_state import AppState
+from .email_service import EmailService
 
 def main():
     root = tk.Tk()
@@ -40,5 +41,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# python main.py

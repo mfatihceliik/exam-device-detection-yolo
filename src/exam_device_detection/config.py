@@ -1,15 +1,16 @@
 import os
 
 class Config:
-    MODEL_PATH = "best_model7.pt"
+    PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    MODEL_PATH = os.path.join(PROJECT_ROOT, "models", "best_model7.pt")
     CONFIDENCE_THRESHOLD = 0.85
     TARGET_CLASSES = [0, 1, 2]
     CURRENT_EXAM_PATH = None
     FOLDER_NAME = None
     FOLDER_PATH = None
     EXAM_NAME = None
-    ROOT_FOLDER_PATH = "Exams"
-    NO_IMAGE_PATH = "no_image.jpeg"
+    ROOT_FOLDER_PATH = os.path.join(PROJECT_ROOT, "exams")
+    NO_IMAGE_PATH = os.path.join(PROJECT_ROOT, "assets", "no_image.jpeg")
 
     @classmethod
     def set_exam_name(cls, name):

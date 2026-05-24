@@ -34,6 +34,18 @@ names: ["Smartphone", "Smartwatch", "Tablet"]
 
 The full raw image dataset and generated training outputs are intentionally excluded from Git because of size and privacy constraints. Label metadata is kept where practical, while large image/model experiment artifacts should be stored externally or with Git LFS if needed.
 
+## Repository Layout
+
+```text
+assets/                  Placeholder images and UI assets
+data/yolo_dataset/       YOLO dataset metadata and labels
+models/                  Final detector weights used by the app
+scripts/                 Training and offline inference utilities
+scripts/prototypes/      Early experimental scripts
+src/exam_device_detection/
+                         Desktop app, camera pipeline, alerts, and reports
+```
+
 ## Installation
 
 ```bash
@@ -45,17 +57,18 @@ pip install -r requirements.txt
 ## Running the App
 
 ```bash
-python main.py
+python run_app.py
 ```
 
 Before enabling email notifications, create a local `.env` file with SMTP settings. Do not commit secrets.
 
 ## Main Files
 
-- `main.py`: application entry point
-- `app_gui.py`: Tkinter interface and exam controls
-- `camera_handler.py`: webcam inference and detection pipeline
-- `app_state.py`: exam session state, counters, and report flow
-- `email_service.py`: email notifications and PDF report generation
-- `train.py`: YOLO training configuration
-- `best_model7.pt`: final detector weights used by the application
+- `run_app.py`: application launcher
+- `src/exam_device_detection/main.py`: application entry point
+- `src/exam_device_detection/app_gui.py`: Tkinter interface and exam controls
+- `src/exam_device_detection/camera_handler.py`: webcam inference and detection pipeline
+- `src/exam_device_detection/app_state.py`: exam session state, counters, and report flow
+- `src/exam_device_detection/email_service.py`: email notifications and PDF report generation
+- `scripts/train.py`: YOLO training configuration
+- `models/best_model7.pt`: final detector weights used by the application

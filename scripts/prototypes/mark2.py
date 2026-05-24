@@ -1,7 +1,13 @@
 import cv2
+import sys
+from datetime import datetime
+from pathlib import Path
 from ultralytics import YOLO
-from smtp2 import save_image, send_email
-from alert_window import show_alert_window
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from exam_device_detection.alert_window import show_alert_window
 
 CONFIDENCE_THRESHOLD = 0.85
 target_classes = [0, 1, 2]  
@@ -12,7 +18,16 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 cv2.namedWindow("Camera", cv2.WINDOW_NORMAL)
 cv2.resizeWindow("Camera", 800, 600)
 
-model = YOLO("best_model7.pt")
+model = YOLO(str(PROJECT_ROOT / "models" / "best_model7.pt"))
+
+
+def save_image(frame, label, confidence):
+    output_dir = PROJECT_ROOT / "outputs" / "prototype_captures"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    image_path = output_dir / f"{label}_{confidence:.2f}_{timestamp}.jpg"
+    cv2.imwrite(str(image_path), frame)
+    return str(image_path)
 
 while cap.isOpened():
     ret, frame = cap.read()
